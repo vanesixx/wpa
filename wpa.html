@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <title>Social Network - Admin UI</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:20px; }
+    h2 { margin-top:40px; }
+    .form-box { background:white; padding:20px; border-radius:12px; margin-bottom:30px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    label { display:block; margin:10px 0 4px; }
+    input, select, textarea { width:100%; padding:8px; border-radius:6px; border:1px solid #ccc; }
+    button { margin-top:12px; padding:10px 18px; border:none; background:#4a4ed1; color:white; border-radius:8px; cursor:pointer; }
+    button:hover { background:#393cb3; }
+  </style>
+</head>
+<body>
+  <h1>Administrace Sociální Sítě</h1>
+
+  <!-- USERS -->
+  <div class="form-box">
+    <h2>Přidat uživatele</h2>
+    <form method="POST" action="add_user.php">
+      <label>Username</label>
+      <input name="username" required />
+
+      <label>Email</label>
+      <input name="email" required />
+
+      <label>Bio</label>
+      <textarea name="bio"></textarea>
+
+      <label>Profilový obrázek (URL)</label>
+      <input name="profile_picture" />
+
+      <label>Heslo</label>
+      <input type="password" name="password" required />
+
+      <button type="submit">Vytvořit uživatele</button>
+    </form>
+  </div>
+
+  <!-- POSTS -->
+  <div class="form-box">
+    <h2>Přidat příspěvek</h2>
+    <form method="POST" action="add_post.php">
+      <label>ID uživatele (autor)</label>
+      <input name="userID" required />
+
+      <label>Obsah</label>
+      <textarea name="content"></textarea>
+
+      <label>Obrázek (URL)</label>
+      <input name="image" />
+
+      <button type="submit">Přidat post</button>
+    </form>
+  </div>
+
+  <!-- COMMENTS -->
+  <div class="form-box">
+    <h2>Přidat komentář</h2>
+    <form method="POST" action="add_comment.php">
+      <label>ID příspěvku</label>
+      <input name="postID" required />
+
+      <label>ID uživatele</label>
+      <input name="userID" required />
+
+      <label>Text komentáře</label>
+      <textarea name="text" required></textarea>
+
+      <button type="submit">Odeslat komentář</button>
+    </form>
+  </div>
+
+  <!-- FOLLOW -->
+  <div class="form-box">
+    <h2>Přidat follow</h2>
+    <form method="POST" action="add_follow.php">
+      <label>ID followera</label>
+      <input name="followerID" required />
+
+      <label>ID sledovaného</label>
+      <input name="followID" required />
+
+      <button type="submit">Follow</button>
+    </form>
+  </div>
+
+  <!-- UPDATE USER -->
+  <div class="form-box">
+    <h2>Upravit uživatele</h2>
+    <form method="POST" action="update_user.php">
+      <label>ID uživatele</label>
+      <input name="userID" required />
+
+      <label>Nový email</label>
+      <input name="email" />
+
+      <label>Nové bio</label>
+      <textarea name="bio"></textarea>
+
+      <label>Nový profilový obrázek (URL)</label>
+      <input name="profile_picture" />
+
+      <button type="submit">Upravit</button>
+    </form>
+  </div>
+
+</body>
+</html>
